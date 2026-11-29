@@ -3,14 +3,11 @@ class_name EnemyActor extends Actor
 #Create functions for the following:
 	#Loot Generation after battle
 	#Variable stat generation when the enemy is created for the battle
-var ai = EnemyAI
 
 ##Overwrites the inherited function to include the EnemyAI resource in the loading process
 func load_stats(path: String) -> void:
 	var temp = load(path)
-	#var temp2 = load(path)
 	stats = temp.duplicate()
-	ai = load("res://Content/Entities/Enemies/Enemy AI/slime_ai.tres")
 	is_player = false
 
 func begin_turn():
@@ -31,7 +28,7 @@ func decision(actor: EnemyActor, allies: Array[EnemyActor], enemies: Array[Actor
 	var targets: Array[Actor]
 	var rule_met: AIRule
 	
-	for rule in ai.rules:
+	for rule in stats.rules:
 		if rule.condition_met(actor,allies,enemies):
 			action = rule.action
 			rule_met = rule
@@ -40,7 +37,10 @@ func decision(actor: EnemyActor, allies: Array[EnemyActor], enemies: Array[Actor
 		var temp = rule_met._fetch_targets(actor,allies,enemies)
 		targets = temp
 	else:
-		#do basic attack
-		action = stats.basic_attack
-		targets.append(enemies[randi() % 4])
+		if randf() >= 0.5:
+			action = stats.basic_attack
+			targets.append(enemies[randi() % 4])
+		else:
+			action = stats.guard
+			targets.append(self)
 	actor.combat_action(action, targets)

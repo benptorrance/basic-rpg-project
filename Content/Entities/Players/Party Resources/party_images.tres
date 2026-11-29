@@ -4,4 +4,16 @@
 
 [resource]
 script = ExtResource("1_mjl5g")
+UNIT_SPRITES = Dictionary[String, String]({
+"mage": "res://Assets/Unit Sprites/Players/Sprites/test_mage.png",
+"priest": "res://Assets/Unit Sprites/Players/Sprites/test_priest.png",
+"ranger": "res://Assets/Unit Sprites/Players/Sprites/test_ranger.png",
+"warrior": "res://Assets/Unit Sprites/Players/Sprites/test_warrior.png"
+})
+UNIT_ICONS = Dictionary[String, String]({
+"mage": "res://Assets/Unit Sprites/Players/test_ally.png",
+"priest": "res://Assets/Unit Sprites/Players/test_ally.png",
+"ranger": "res://Assets/Unit Sprites/Players/test_ally.png",
+"warrior": "res://Assets/Unit Sprites/Players/Icons/test_warrior_icon.png"
+})
 metadata/_custom_type_script = "uid://cnw6qi65faky5"

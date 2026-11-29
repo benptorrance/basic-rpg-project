@@ -12,7 +12,7 @@ class_name BattleScene
 
 var party: ActiveParty = load("res://Content/Entities/Players/Party Resources/active_party.tres")
 var party_images = load("res://Content/Entities/Players/Party Resources/party_images.tres")
-var enemy_images = ImageData
+var enemy_images = load("res://Content/Entities/Enemies/Image Data/enemy_images.tres")
 
 var t_order = []
 var t_index = 0
@@ -68,8 +68,9 @@ func load_actors() -> void:
 		allies.append(child)
 	for child in e_zone.get_children():
 		var image:= Sprite2D.new()
-		image.texture = load("res://Assets/Unit Sprites/Basic Enemies/test_enemy.png")
+		image.texture = load(enemy_images.UNIT_SPRITES["basic_slime_1"])
 		child.load_stats("res://Content/Entities/Enemies/slime.tres")
+		child.texture = image.texture
 		turn_display.add_unit(child, image)
 		enemies.append(child)
 

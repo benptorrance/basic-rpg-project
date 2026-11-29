@@ -5,18 +5,8 @@ var unit_id: StringName
 var sprite:= Sprite2D.new()
 var icon:= Sprite2D.new()
 
-const UNIT_SPRITES:= {
-	"warrior": "res://Assets/Unit Sprites/Players/Sprites/test_warrior.png",
-	"mage": "res://Assets/Unit Sprites/Players/Sprites/test_mage.png",
-	"priest": "res://Assets/Unit Sprites/Players/Sprites/test_priest.png",
-	"ranger": "res://Assets/Unit Sprites/Players/Sprites/test_ranger.png",
-}
-const UNIT_ICONS:={
-	"warrior": "res://Assets/Unit Sprites/Players/Icons/test_warrior_icon.png",
-	"mage": "res://Assets/Unit Sprites/Players/test_ally.png",
-	"priest": "res://Assets/Unit Sprites/Players/test_ally.png",
-	"ranger": "res://Assets/Unit Sprites/Players/test_ally.png",
-}
+@export var UNIT_SPRITES: Dictionary[String,String]
+@export var UNIT_ICONS: Dictionary[String, String]
 
 func load_image(unit_id: StringName):
 	if UNIT_SPRITES.has(unit_id) && UNIT_ICONS.has(unit_id):
