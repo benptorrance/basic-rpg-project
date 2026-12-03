@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7wc2pbom5o45"
-path="res://.godot/imported/test_priest.png-7adb38d72b93b405ee4ee91a5dc77f6d.ctex"
+uid="uid://b6w0xin1nh5wd"
+path="res://.godot/imported/priest_sprite_sheet.png-45f04407000a6f75695e11a8e736079f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Unit Sprites/Players/Sprites/test_priest.png"
-dest_files=["res://.godot/imported/test_priest.png-7adb38d72b93b405ee4ee91a5dc77f6d.ctex"]
+source_file="res://Assets/Unit Sprites/Players/Sprites/priest_sprite_sheet.png"
+dest_files=["res://.godot/imported/priest_sprite_sheet.png-45f04407000a6f75695e11a8e736079f.ctex"]
 
 [params]
 

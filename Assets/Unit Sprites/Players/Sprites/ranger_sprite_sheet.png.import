@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3tj0vt6pgkmp"
-path="res://.godot/imported/test_ranger.png-b49016a550fbe7ca9ea70836ab06288b.ctex"
+uid="uid://be5lued78cs7q"
+path="res://.godot/imported/ranger_sprite_sheet.png-d38f5e9157fbec799a9a801a0421a736.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Unit Sprites/Players/Sprites/test_ranger.png"
-dest_files=["res://.godot/imported/test_ranger.png-b49016a550fbe7ca9ea70836ab06288b.ctex"]
+source_file="res://Assets/Unit Sprites/Players/Sprites/ranger_sprite_sheet.png"
+dest_files=["res://.godot/imported/ranger_sprite_sheet.png-d38f5e9157fbec799a9a801a0421a736.ctex"]
 
 [params]
 

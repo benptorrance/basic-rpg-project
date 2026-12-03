@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://qiwfnpsfdrm8"]
+
+[ext_resource type="Texture2D" uid="uid://chmdfd1o2w0kq" path="res://Assets/Unit Sprites/Players/Sprites/mage_sprite_sheet.png" id="1_g22x4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0vx1"]
+atlas = ExtResource("1_g22x4")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtous"]
+atlas = ExtResource("1_g22x4")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swiei"]
+atlas = ExtResource("1_g22x4")
+region = Rect2(96, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0vx1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtous")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swiei")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

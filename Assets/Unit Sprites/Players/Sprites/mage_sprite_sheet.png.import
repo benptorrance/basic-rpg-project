@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjolgb6dywl6t"
-path="res://.godot/imported/basic_slime1.png-3baca153355e2de0f5874de56d416b24.ctex"
+uid="uid://chmdfd1o2w0kq"
+path="res://.godot/imported/mage_sprite_sheet.png-3f5eeb6bd3bbf427fdb7d49c364e320d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Unit Sprites/Basic Enemies/Sprites/basic_slime1.png"
-dest_files=["res://.godot/imported/basic_slime1.png-3baca153355e2de0f5874de56d416b24.ctex"]
+source_file="res://Assets/Unit Sprites/Players/Sprites/mage_sprite_sheet.png"
+dest_files=["res://.godot/imported/mage_sprite_sheet.png-3f5eeb6bd3bbf427fdb7d49c364e320d.ctex"]
 
 [params]
 

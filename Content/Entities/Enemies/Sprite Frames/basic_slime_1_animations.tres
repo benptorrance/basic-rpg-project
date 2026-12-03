@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dx6rs14ckl15v"]
+
+[ext_resource type="Texture2D" uid="uid://cjolgb6dywl6t" path="res://Assets/Unit Sprites/Basic Enemies/Sprites/basic_slime_1.png" id="1_twaoc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h62pb"]
+atlas = ExtResource("1_twaoc")
+region = Rect2(0, 0, 36, 22)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h62pb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

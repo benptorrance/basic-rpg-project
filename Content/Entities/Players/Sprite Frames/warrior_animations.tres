@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dpqmem5j02w6l"]
+
+[ext_resource type="Texture2D" uid="uid://bjwysnt5bmqrr" path="res://Assets/Unit Sprites/Players/Sprites/warrior_sprite_sheet.png" id="1_057ev"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qb35"]
+atlas = ExtResource("1_057ev")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1olf"]
+atlas = ExtResource("1_057ev")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7qgh"]
+atlas = ExtResource("1_057ev")
+region = Rect2(96, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qb35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1olf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7qgh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

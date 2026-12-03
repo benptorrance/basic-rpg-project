@@ -48,30 +48,35 @@ func load_actors() -> void:
 			0:
 				child.load_stats(party.paths[0])
 				var images = party_images.load_image(child.stats.unit_id)
-				child.texture = images[0].texture
+				child.sprite_frames = images[0].sprite_frames
+				child.flip_h = true
 				turn_display.add_unit(child, images[1])
 			1:
 				child.load_stats(party.paths[1])
 				var images = party_images.load_image(child.stats.unit_id)
-				child.texture = images[0].texture
+				child.sprite_frames = images[0].sprite_frames
+				child.flip_h = true
 				turn_display.add_unit(child, images[1])
 			2:
 				child.load_stats(party.paths[2])
 				var images = party_images.load_image(child.stats.unit_id)
-				child.texture = images[0].texture
+				child.sprite_frames = images[0].sprite_frames
+				child.flip_h = true
 				turn_display.add_unit(child, images[1])
 			3:
 				child.load_stats(party.paths[3])
 				var images = party_images.load_image(child.stats.unit_id)
-				child.texture = images[0].texture
+				child.sprite_frames = images[0].sprite_frames
+				child.flip_h = true
 				turn_display.add_unit(child, images[1])
 		allies.append(child)
 	for child in e_zone.get_children():
-		var image:= Sprite2D.new()
-		image.texture = load(enemy_images.UNIT_SPRITES["basic_slime_1"])
-		child.load_stats("res://Content/Entities/Enemies/slime.tres")
-		child.texture = image.texture
-		turn_display.add_unit(child, image)
+		print(child)
+		child.load_stats("res://Content/Entities/Enemies/basic_slime_1.tres")
+		var images = enemy_images.load_image(child.stats.unit_id)
+		child.sprite_frames = images[0].sprite_frames
+		turn_display.add_unit(child, images[1])
+		print(child)
 		enemies.append(child)
 
 func _next_turn() -> void:

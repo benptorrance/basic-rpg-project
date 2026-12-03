@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://qhwy1ge33iwf"]
+
+[ext_resource type="Texture2D" uid="uid://b6w0xin1nh5wd" path="res://Assets/Unit Sprites/Players/Sprites/priest_sprite_sheet.png" id="1_vbwhm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbwhm"]
+atlas = ExtResource("1_vbwhm")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md475"]
+atlas = ExtResource("1_vbwhm")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_af8iv"]
+atlas = ExtResource("1_vbwhm")
+region = Rect2(96, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbwhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md475")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_af8iv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

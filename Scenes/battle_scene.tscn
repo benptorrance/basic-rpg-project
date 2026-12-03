@@ -12,13 +12,13 @@
 [ext_resource type="Script" uid="uid://c4ao4qci8pupc" path="res://Scripts/Battle Scripts/actor.gd" id="6_wb0gu"]
 [ext_resource type="Texture2D" uid="uid://b0he6spck1suk" path="res://Assets/UI Assets/Menu Backgrounds/ninepatch_default_pale_blue.png" id="7_w4764"]
 [ext_resource type="Texture2D" uid="uid://by7w0e2jtxgoo" path="res://Assets/UI Assets/Icons/Unit Selector.png" id="8_84vmf"]
-[ext_resource type="Texture2D" uid="uid://1lxmpp22ghra" path="res://Assets/Unit Sprites/Players/test_ally.png" id="8_vol83"]
+[ext_resource type="SpriteFrames" uid="uid://x3o52ckwh2go" path="res://Content/Entities/Players/Sprite Frames/default_ally.tres" id="8_vol83"]
 [ext_resource type="SpriteFrames" uid="uid://cndodgl6shdhy" path="res://Assets/UI Assets/Icons/Turn Indicator Animation/turn_indicator_animation.tres" id="9_5gdnp"]
 [ext_resource type="Script" uid="uid://cq1wp81doqbv" path="res://Scripts/Battle Scripts/action_menu.gd" id="9_f4ggb"]
 [ext_resource type="SpriteFrames" uid="uid://cvi4n7t6qn5lm" path="res://Assets/UI Assets/Icons/Thinking Animation/thinking_frames.tres" id="9_xdap8"]
 [ext_resource type="Script" uid="uid://5rpw4yw3gr37" path="res://Scripts/Battle Scripts/enemy_actor.gd" id="10_778cw"]
 [ext_resource type="Script" uid="uid://p4vq881wxxcq" path="res://Scripts/Battle Scripts/action_list.gd" id="10_f4ggb"]
-[ext_resource type="Texture2D" uid="uid://crm0fvmqobin4" path="res://Assets/Unit Sprites/Basic Enemies/test_enemy.png" id="15_ys5i7"]
+[ext_resource type="SpriteFrames" uid="uid://bnvr2svuhaanm" path="res://Content/Entities/Enemies/Sprite Frames/default_enemy.tres" id="12_kre2b"]
 [ext_resource type="Script" uid="uid://bpyq6va13nba1" path="res://Scripts/Battle Scripts/page.gd" id="21_5gdnp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ai3kb"]
@@ -116,10 +116,10 @@ offset_right = 160.0
 offset_bottom = 130.0
 script = ExtResource("5_f856b")
 
-[node name="Player1" type="Sprite2D" parent="AllyZone" unique_id=1481632531]
+[node name="Player1" type="AnimatedSprite2D" parent="AllyZone" unique_id=936212381]
 position = Vector2(253, 165)
 scale = Vector2(2, 2)
-texture = ExtResource("8_vol83")
+sprite_frames = ExtResource("8_vol83")
 script = ExtResource("6_wb0gu")
 is_player = true
 metadata/_custom_type_script = "uid://c4ao4qci8pupc"
@@ -143,14 +143,14 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
 
 [node name="TurnIndicator" type="AnimatedSprite2D" parent="AllyZone/Player1" unique_id=1859817866]
 visible = false
-position = Vector2(0, 6)
+position = Vector2(0, 16)
 sprite_frames = ExtResource("9_5gdnp")
 animation = &"turn_indicator"
 
-[node name="Player2" type="Sprite2D" parent="AllyZone" unique_id=591587521]
-position = Vector2(193, 201)
+[node name="Player2" type="AnimatedSprite2D" parent="AllyZone" unique_id=1105326035]
+position = Vector2(193, 195)
 scale = Vector2(2, 2)
-texture = ExtResource("8_vol83")
+sprite_frames = ExtResource("8_vol83")
 script = ExtResource("6_wb0gu")
 is_player = true
 metadata/_custom_type_script = "uid://c4ao4qci8pupc"
@@ -174,15 +174,15 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_p1q0g")
 
 [node name="TurnIndicator" type="AnimatedSprite2D" parent="AllyZone/Player2" unique_id=1363492707]
 visible = false
-position = Vector2(0, 6)
+position = Vector2(0, 16)
 sprite_frames = ExtResource("9_5gdnp")
 animation = &"turn_indicator"
 frame_progress = 0.23637234
 
-[node name="Player3" type="Sprite2D" parent="AllyZone" unique_id=2135973335]
+[node name="Player3" type="AnimatedSprite2D" parent="AllyZone" unique_id=1424232985]
 position = Vector2(133, 165)
 scale = Vector2(2, 2)
-texture = ExtResource("8_vol83")
+sprite_frames = ExtResource("8_vol83")
 script = ExtResource("6_wb0gu")
 is_player = true
 metadata/_custom_type_script = "uid://c4ao4qci8pupc"
@@ -206,15 +206,15 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_gsspe")
 
 [node name="TurnIndicator" type="AnimatedSprite2D" parent="AllyZone/Player3" unique_id=88232079]
 visible = false
-position = Vector2(0, 6)
+position = Vector2(0, 16)
 sprite_frames = ExtResource("9_5gdnp")
 animation = &"turn_indicator"
 frame_progress = 0.23637234
 
-[node name="Player4" type="Sprite2D" parent="AllyZone" unique_id=2033556625]
-position = Vector2(73, 201)
+[node name="Player4" type="AnimatedSprite2D" parent="AllyZone" unique_id=1321149546]
+position = Vector2(73, 195)
 scale = Vector2(2, 2)
-texture = ExtResource("8_vol83")
+sprite_frames = ExtResource("8_vol83")
 script = ExtResource("6_wb0gu")
 is_player = true
 metadata/_custom_type_script = "uid://c4ao4qci8pupc"
@@ -238,7 +238,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_qqci1")
 
 [node name="TurnIndicator" type="AnimatedSprite2D" parent="AllyZone/Player4" unique_id=2125004379]
 visible = false
-position = Vector2(0, 6)
+position = Vector2(0, 16)
 sprite_frames = ExtResource("9_5gdnp")
 animation = &"turn_indicator"
 frame_progress = 0.23637234
@@ -254,10 +254,10 @@ offset_bottom = 130.0
 grow_horizontal = 0
 script = ExtResource("5_f856b")
 
-[node name="Enemy1" type="Sprite2D" parent="EnemyZone" unique_id=249157071]
+[node name="Enemy1" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1571819980]
 texture_filter = 1
 position = Vector2(73, 165)
-texture = ExtResource("15_ys5i7")
+sprite_frames = ExtResource("12_kre2b")
 script = ExtResource("10_778cw")
 metadata/_custom_type_script = "uid://5rpw4yw3gr37"
 
@@ -295,9 +295,9 @@ sprite_frames = ExtResource("9_5gdnp")
 animation = &"turn_indicator"
 frame_progress = 0.23637234
 
-[node name="Enemy2" type="Sprite2D" parent="EnemyZone" unique_id=1300186646]
-position = Vector2(133, 201)
-texture = ExtResource("15_ys5i7")
+[node name="Enemy2" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1207398338]
+position = Vector2(133, 195)
+sprite_frames = ExtResource("8_vol83")
 script = ExtResource("10_778cw")
 metadata/_custom_type_script = "uid://5rpw4yw3gr37"
 
@@ -335,9 +335,9 @@ sprite_frames = ExtResource("9_5gdnp")
 animation = &"turn_indicator"
 frame_progress = 0.23637234
 
-[node name="Enemy3" type="Sprite2D" parent="EnemyZone" unique_id=1032223825]
+[node name="Enemy3" type="AnimatedSprite2D" parent="EnemyZone" unique_id=242379266]
 position = Vector2(193, 165)
-texture = ExtResource("15_ys5i7")
+sprite_frames = ExtResource("12_kre2b")
 script = ExtResource("10_778cw")
 metadata/_custom_type_script = "uid://5rpw4yw3gr37"
 
@@ -375,9 +375,9 @@ sprite_frames = ExtResource("9_5gdnp")
 animation = &"turn_indicator"
 frame_progress = 0.23637234
 
-[node name="Enemy4" type="Sprite2D" parent="EnemyZone" unique_id=1742166604]
-position = Vector2(253, 201)
-texture = ExtResource("15_ys5i7")
+[node name="Enemy4" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1458102920]
+position = Vector2(253, 195)
+sprite_frames = ExtResource("12_kre2b")
 script = ExtResource("10_778cw")
 metadata/_custom_type_script = "uid://5rpw4yw3gr37"
 

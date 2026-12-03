@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6j2clpdyq7an"
-path="res://.godot/imported/test_warrior.png-f8a0aec115a5fe7906a344a6fb26da06.ctex"
+uid="uid://cjolgb6dywl6t"
+path="res://.godot/imported/basic_slime_1.png-167f4619a96e69a06b40533c118bef3b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Unit Sprites/Players/Sprites/test_warrior.png"
-dest_files=["res://.godot/imported/test_warrior.png-f8a0aec115a5fe7906a344a6fb26da06.ctex"]
+source_file="res://Assets/Unit Sprites/Basic Enemies/Sprites/basic_slime_1.png"
+dest_files=["res://.godot/imported/basic_slime_1.png-167f4619a96e69a06b40533c118bef3b.ctex"]
 
 [params]
 

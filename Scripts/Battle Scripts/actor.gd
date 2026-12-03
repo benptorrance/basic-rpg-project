@@ -1,4 +1,4 @@
-class_name Actor extends Sprite2D
+class_name Actor extends AnimatedSprite2D
 
 @export var stats: Stats
 @export var stat_modifiers: Array[StatModifier]
@@ -23,6 +23,7 @@ func begin_turn():
 	get_child(2).visible = true
 	get_child(2).play()
 	self_modulate = Color(1.1,1.1,1.1,1)
+	self.play("default")
 	BattleLogManager.add_entry(stats.char_name + "'s turn has begun!")
 	BattleLogManager.add_entry(stats.char_name + " has " + str(stats.attributes["Health"]) + " health")
 	apply_and_update_effects()

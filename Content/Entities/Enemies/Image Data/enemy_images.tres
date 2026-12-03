@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_xl3ps")
 UNIT_SPRITES = Dictionary[String, String]({
-"basic_slime_1": "res://Assets/Unit Sprites/Basic Enemies/Sprites/basic_slime1.png"
+"basic_slime_1": "res://Content/Entities/Enemies/Sprite Frames/basic_slime_1_animations.tres"
+})
+UNIT_ICONS = Dictionary[String, String]({
+"basic_slime_1": "res://Assets/Unit Sprites/Basic Enemies/Sprites/basic_slime_1.png"
 })
 metadata/_custom_type_script = "uid://cnw6qi65faky5"
