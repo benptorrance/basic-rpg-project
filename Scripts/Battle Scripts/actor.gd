@@ -3,6 +3,8 @@ class_name Actor extends AnimatedSprite2D
 @export var stats: Stats
 @export var stat_modifiers: Array[StatModifier]
 @export var is_player: bool
+@onready var health_bar = $ResourceBarContainer/HealthBar
+var mana_bar
 var living: bool = true
 
 ##This section contains the functions that are responsible for managing the actor's data.
@@ -11,6 +13,10 @@ func load_stats(path: String) -> void:
 	var temp = load(path)
 	stats = temp.duplicate()
 	is_player = stats.is_player
+	var HP = health_bar.get_child(0).get_children()
+	HP[0].text = str(stats.attributes["Health"])
+	HP[2].text = str(stats.attributes["Max Health"])
+	health_bar.value = (float(stats.attributes["Max Health"]) / float(stats.attributes["Health"])) * 100
 
 func save_stats(path: String) -> void:
 	##Save the data to the resource file.

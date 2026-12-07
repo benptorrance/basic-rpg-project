@@ -9,6 +9,10 @@ func load_stats(path: String) -> void:
 	var temp = load(path)
 	stats = temp.duplicate()
 	is_player = false
+	var HP = health_bar.get_child(0).get_children()
+	HP[0].text = str(stats.attributes["Health"])
+	HP[2].text = str(stats.attributes["Max Health"])
+	health_bar.value = (float(stats.attributes["Max Health"]) / float(stats.attributes["Health"])) * 100
 
 func begin_turn():
 	self_modulate = Color(1.1,1.1,1.1,1)
