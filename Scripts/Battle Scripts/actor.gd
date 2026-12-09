@@ -13,10 +13,7 @@ func load_stats(path: String) -> void:
 	var temp = load(path)
 	stats = temp.duplicate()
 	is_player = stats.is_player
-	var HP = health_bar.get_child(0).get_children()
-	HP[0].text = str(stats.attributes["Health"])
-	HP[2].text = str(stats.attributes["Max Health"])
-	health_bar.value = (float(stats.attributes["Max Health"]) / float(stats.attributes["Health"])) * 100
+	health_bar.set_resource("Health",stats.attributes["Health"],stats.attributes["Max Health"])
 
 func save_stats(path: String) -> void:
 	##Save the data to the resource file.
@@ -57,6 +54,7 @@ func apply_and_update_effects():
 
 func take_damage(damage: int) -> void:
 	stats.attributes["Health"] -= damage
+	health_bar.update(stats.attributes["Health"],stats.attributes["Max Health"])
 	if stats.attributes["Health"] <= 0:
 		stats.attributes["Health"] = 0
 		BattleLogManager.add_entry(stats.char_name + " Has been slain!")
@@ -65,6 +63,7 @@ func take_damage(damage: int) -> void:
 
 func regain_health(healing: int) -> void:
 	stats.attributes["Health"] += healing
+	health_bar.update(stats.attributes["Health"],stats.attributes["Max Health"])
 	if stats.attributes["Health"] >= stats.attributes["Max Health"]:
 		stats.attributes["Health"] = stats.attributes["Max Health"]
 

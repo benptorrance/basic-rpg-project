@@ -4,13 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://cb7vixk74cjlw" path="res://Assets/UI Assets/Menu Backgrounds/ninepatch_light_gray_background.png" id="1_l6xhh"]
 [ext_resource type="Texture2D" uid="uid://cjs7m8qenxpru" path="res://Assets/UI Assets/Menu Backgrounds/ninepatch_default_border.png" id="2_fw4wn"]
 [ext_resource type="Texture2D" uid="uid://bnvssc6ybim15" path="res://Assets/UI Assets/Menu Backgrounds/ninepatch_health_bar.png" id="3_pdv3b"]
+[ext_resource type="Script" uid="uid://c5emb27v1wfcd" path="res://Scripts/resource_bar.gd" id="5_pdv3b"]
 
 [node name="ResourceBarContainer" type="VBoxContainer" unique_id=980624895]
 offset_right = 62.0
 offset_bottom = 40.0
 theme = ExtResource("1_fw4wn")
 
-[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=184400068]
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=850096295]
 layout_mode = 2
 nine_patch_stretch = true
 stretch_margin_left = 10
@@ -21,6 +22,8 @@ texture_under = ExtResource("1_l6xhh")
 texture_over = ExtResource("2_fw4wn")
 texture_progress = ExtResource("3_pdv3b")
 tint_under = Color(0.75, 0, 0.012499809, 1)
+script = ExtResource("5_pdv3b")
+metadata/_custom_type_script = "uid://c5emb27v1wfcd"
 
 [node name="TextContainer" type="HBoxContainer" parent="HealthBar" unique_id=1641966802]
 custom_minimum_size = Vector2(10, 10)

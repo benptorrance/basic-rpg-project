@@ -71,12 +71,10 @@ func load_actors() -> void:
 				turn_display.add_unit(child, images[1])
 		allies.append(child)
 	for child in e_zone.get_children():
-		print(child)
 		child.load_stats("res://Content/Entities/Enemies/basic_slime_1.tres")
 		var images = enemy_images.load_image(child.stats.unit_id)
 		child.sprite_frames = images[0].sprite_frames
 		turn_display.add_unit(child, images[1])
-		print(child)
 		enemies.append(child)
 
 func _next_turn() -> void:
