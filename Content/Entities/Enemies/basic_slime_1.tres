@@ -21,16 +21,19 @@ basic_attack = ExtResource("2_nhq00")
 guard = ExtResource("2_oo5sg")
 skill_actions = Array[ExtResource("1_xmcyj")]([ExtResource("6_2228g")])
 attributes = {
-"Armor": 5,
-"Dex": 10,
-"Health": 100,
-"Luk": 10,
+"Armor": 0,
+"Dex": 5,
+"Health": 0,
+"Int": 5,
+"Luk": 5,
 "Magi Attack": 0,
-"Max Health": 100,
-"Phys Attack": 10,
-"Str": 10,
-"Vit": 10,
+"Mana": 0,
+"Max Health": 0,
+"Max Mana": 0,
+"Phys Attack": 0,
+"Str": 5,
+"Vit": 5,
 "Warding": 0,
-"Wis": 10
+"Wis": 5
 }
 metadata/_custom_type_script = "uid://ijxbur3vdu8r"

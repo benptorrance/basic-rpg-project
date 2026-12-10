@@ -8,11 +8,10 @@ class_name EnemyActor extends Actor
 func load_stats(path: String) -> void:
 	var temp = load(path)
 	stats = temp.duplicate()
+	stats.calc_stats()
 	is_player = false
-	var HP = health_bar.get_child(0).get_children()
-	HP[0].text = str(stats.attributes["Health"])
-	HP[2].text = str(stats.attributes["Max Health"])
-	health_bar.value = (float(stats.attributes["Max Health"]) / float(stats.attributes["Health"])) * 100
+	health_bar.set_resource("Health",stats.attributes["Health"],stats.attributes["Max Health"])
+	mana_bar.set_resource("Mana",stats.attributes["Mana"],stats.attributes["Max Mana"])
 
 func begin_turn():
 	self_modulate = Color(1.1,1.1,1.1,1)

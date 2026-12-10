@@ -12,6 +12,7 @@ enum STAT {
 	STR,
 	VIT,
 	DEX,
+	INT,
 	WIS,
 	LUK,
 	MAX_HEALTH,

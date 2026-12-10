@@ -19,10 +19,13 @@ class_name Stats
 	"Str":0,
 	"Vit":0,
 	"Dex":0,
+	"Int":0,
 	"Wis":0,
 	"Luk":0,
 	"Health":0,
 	"Max Health":0,
+	"Mana":0,
+	"Max Mana":0,
 	"Phys Attack": 0,
 	"Armor": 0,
 	"Magi Attack": 0,
@@ -74,3 +77,11 @@ enum JOB {
 	PRIEST,
 	RANGER
 }
+
+func calc_stats() -> void:
+	attributes["Max Health"] = attributes["Vit"] * 5
+	attributes["Armor"] = round(attributes["Vit"]/2)
+	attributes["Max Mana"] = attributes["Wis"] * 5
+	attributes["Warding"] = round(attributes["Wis"]/2)
+	attributes["Phys Attack"] = attributes["Str"]
+	attributes["Magi Attack"] = attributes["Int"]

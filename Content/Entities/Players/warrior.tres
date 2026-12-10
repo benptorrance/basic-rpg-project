@@ -14,15 +14,18 @@ is_player = true
 basic_attack = ExtResource("1_npops")
 guard = ExtResource("2_cdo1x")
 attributes = {
-"Armor": 10,
-"Dex": 12,
-"Health": 150,
-"Luk": 9,
+"Armor": 0,
+"Dex": 6,
+"Health": 45,
+"Int": 5,
+"Luk": 5,
 "Magi Attack": 0,
-"Max Health": 150,
-"Phys Attack": 28,
+"Mana": 25,
+"Max Health": 0,
+"Max Mana": 0,
+"Phys Attack": 0,
 "Str": 14,
-"Vit": 15,
+"Vit": 9,
 "Warding": 0,
 "Wis": 5
 }

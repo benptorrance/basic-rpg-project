@@ -17,16 +17,19 @@ basic_attack = ExtResource("1_mkjar")
 guard = ExtResource("2_ixvyj")
 item_actions = Array[ExtResource("3_luvue")]([ExtResource("4_m8dco")])
 attributes = {
-"Armor": 5,
-"Dex": 10,
-"Health": 80,
-"Luk": 15,
+"Armor": 0,
+"Dex": 5,
+"Health": 25,
+"Int": 15,
+"Luk": 5,
 "Magi Attack": 0,
-"Max Health": 80,
-"Phys Attack": 5,
+"Mana": 50,
+"Max Health": 0,
+"Max Mana": 0,
+"Phys Attack": 0,
 "Str": 5,
-"Vit": 10,
+"Vit": 5,
 "Warding": 0,
-"Wis": 20
+"Wis": 10
 }
 metadata/_custom_type_script = "uid://cesryo2iq2oxe"

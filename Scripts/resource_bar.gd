@@ -25,6 +25,8 @@ func set_resource(type: String, current: int, maximum: int):
 			update(current, maximum)
 		"Mana":
 			resource = RESOURCE.MANA
+			cur_val.text = str(current)
+			max_val.text = str(maximum)
 			update(current, maximum)
 	pass
 

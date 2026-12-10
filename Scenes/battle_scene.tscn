@@ -118,7 +118,7 @@ offset_bottom = 130.0
 script = ExtResource("5_f856b")
 
 [node name="Player1" type="AnimatedSprite2D" parent="AllyZone" unique_id=936212381]
-position = Vector2(253, 165)
+position = Vector2(253, 175)
 sprite_frames = ExtResource("8_vol83")
 script = ExtResource("6_wb0gu")
 is_player = true
@@ -149,12 +149,12 @@ animation = &"turn_indicator"
 
 [node name="ResourceBarContainer" parent="AllyZone/Player1" unique_id=980624895 instance=ExtResource("12_5gdnp")]
 offset_left = -30.0
-offset_top = -38.0
+offset_top = -48.0
 offset_right = 30.0
-offset_bottom = -24.0
+offset_bottom = -16.0
 
 [node name="Player2" type="AnimatedSprite2D" parent="AllyZone" unique_id=1105326035]
-position = Vector2(193, 195)
+position = Vector2(193, 205)
 sprite_frames = ExtResource("8_vol83")
 script = ExtResource("6_wb0gu")
 is_player = true
@@ -186,12 +186,12 @@ frame_progress = 0.23637234
 
 [node name="ResourceBarContainer" parent="AllyZone/Player2" unique_id=106614753 instance=ExtResource("12_5gdnp")]
 offset_left = -30.0
-offset_top = -38.0
+offset_top = -48.0
 offset_right = 30.0
-offset_bottom = -24.0
+offset_bottom = -16.0
 
 [node name="Player3" type="AnimatedSprite2D" parent="AllyZone" unique_id=1424232985]
-position = Vector2(133, 165)
+position = Vector2(133, 175)
 sprite_frames = ExtResource("8_vol83")
 script = ExtResource("6_wb0gu")
 is_player = true
@@ -223,12 +223,12 @@ frame_progress = 0.23637234
 
 [node name="ResourceBarContainer" parent="AllyZone/Player3" unique_id=152517382 instance=ExtResource("12_5gdnp")]
 offset_left = -30.0
-offset_top = -38.0
+offset_top = -48.0
 offset_right = 30.0
-offset_bottom = -24.0
+offset_bottom = -16.0
 
 [node name="Player4" type="AnimatedSprite2D" parent="AllyZone" unique_id=1321149546]
-position = Vector2(73, 195)
+position = Vector2(73, 205)
 sprite_frames = ExtResource("8_vol83")
 script = ExtResource("6_wb0gu")
 is_player = true
@@ -260,9 +260,9 @@ frame_progress = 0.23637234
 
 [node name="ResourceBarContainer" parent="AllyZone/Player4" unique_id=1230229491 instance=ExtResource("12_5gdnp")]
 offset_left = -30.0
-offset_top = -38.0
+offset_top = -48.0
 offset_right = 30.0
-offset_bottom = -24.0
+offset_bottom = -16.0
 
 [node name="EnemyZone" type="Control" parent="." unique_id=334906726]
 custom_minimum_size = Vector2(320, 260)
@@ -277,7 +277,7 @@ script = ExtResource("5_f856b")
 
 [node name="Enemy1" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1571819980]
 texture_filter = 1
-position = Vector2(73, 165)
+position = Vector2(73, 175)
 sprite_frames = ExtResource("12_kre2b")
 script = ExtResource("10_778cw")
 metadata/_custom_type_script = "uid://5rpw4yw3gr37"
@@ -318,12 +318,12 @@ frame_progress = 0.23637234
 
 [node name="ResourceBarContainer" parent="EnemyZone/Enemy1" unique_id=1017949568 instance=ExtResource("12_5gdnp")]
 offset_left = -30.0
-offset_top = -38.0
+offset_top = -48.0
 offset_right = 30.0
-offset_bottom = -24.0
+offset_bottom = -16.0
 
 [node name="Enemy2" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1207398338]
-position = Vector2(133, 195)
+position = Vector2(133, 205)
 sprite_frames = ExtResource("12_kre2b")
 script = ExtResource("10_778cw")
 metadata/_custom_type_script = "uid://5rpw4yw3gr37"
@@ -364,12 +364,12 @@ frame_progress = 0.23637234
 
 [node name="ResourceBarContainer" parent="EnemyZone/Enemy2" unique_id=1832007209 instance=ExtResource("12_5gdnp")]
 offset_left = -30.0
-offset_top = -38.0
+offset_top = -48.0
 offset_right = 30.0
-offset_bottom = -24.0
+offset_bottom = -16.0
 
 [node name="Enemy3" type="AnimatedSprite2D" parent="EnemyZone" unique_id=242379266]
-position = Vector2(193, 165)
+position = Vector2(193, 175)
 sprite_frames = ExtResource("12_kre2b")
 script = ExtResource("10_778cw")
 metadata/_custom_type_script = "uid://5rpw4yw3gr37"
@@ -410,12 +410,12 @@ frame_progress = 0.23637234
 
 [node name="ResourceBarContainer" parent="EnemyZone/Enemy3" unique_id=1171112300 instance=ExtResource("12_5gdnp")]
 offset_left = -30.0
-offset_top = -38.0
+offset_top = -48.0
 offset_right = 30.0
-offset_bottom = -24.0
+offset_bottom = -16.0
 
 [node name="Enemy4" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1458102920]
-position = Vector2(253, 195)
+position = Vector2(253, 205)
 sprite_frames = ExtResource("12_kre2b")
 script = ExtResource("10_778cw")
 metadata/_custom_type_script = "uid://5rpw4yw3gr37"
@@ -456,9 +456,9 @@ frame_progress = 0.23637234
 
 [node name="ResourceBarContainer" parent="EnemyZone/Enemy4" unique_id=137472238 instance=ExtResource("12_5gdnp")]
 offset_left = -30.0
-offset_top = -38.0
+offset_top = -48.0
 offset_right = 30.0
-offset_bottom = -24.0
+offset_bottom = -16.0
 
 [node name="BattleMenus" type="HBoxContainer" parent="." unique_id=1160167607]
 custom_minimum_size = Vector2(519, 100)

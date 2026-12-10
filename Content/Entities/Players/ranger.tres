@@ -20,15 +20,18 @@ guard = ExtResource("2_rox83")
 skill_actions = Array[ExtResource("2_re65q")]([ExtResource("5_hq1wo"), ExtResource("6_he6fy")])
 item_actions = Array[ExtResource("2_re65q")]([ExtResource("3_hq1wo")])
 attributes = {
-"Armor": 10,
-"Dex": 30,
-"Health": 100,
-"Luk": 14,
+"Armor": 0,
+"Dex": 11,
+"Health": 40,
+"Int": 5,
+"Luk": 5,
 "Magi Attack": 0,
-"Max Health": 100,
-"Phys Attack": 20,
-"Str": 13,
-"Vit": 10,
+"Mana": 30,
+"Max Health": 0,
+"Max Mana": 0,
+"Phys Attack": 0,
+"Str": 9,
+"Vit": 8,
 "Warding": 0,
 "Wis": 6
 }

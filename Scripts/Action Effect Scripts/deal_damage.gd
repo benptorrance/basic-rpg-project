@@ -28,9 +28,9 @@ func _do(agent: Actor, targets: Array[Actor]):
 			"Skill":
 				match atk_stat:
 					"Str":
-						total_damage = (agent.stats.attributes["Str"] + base_damage)
-					"Wis":
-						total_damage = (agent.stats.attributes["Wis"] + base_damage)
+						total_damage = (agent.stats.attributes["Phys Attack"] + base_damage)
+					"Int":
+						total_damage = (agent.stats.attributes["Magi Attack"] + base_damage)
 			"Item":
 				total_damage = base_damage
 			"Poisoned":
