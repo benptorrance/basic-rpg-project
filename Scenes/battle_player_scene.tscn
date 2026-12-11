@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c0crc22gu6gmj"]
+
+[ext_resource type="Script" uid="uid://c4ao4qci8pupc" path="res://Scripts/Battle Scripts/actor.gd" id="1_gaqtw"]
+[ext_resource type="Texture2D" uid="uid://by7w0e2jtxgoo" path="res://Assets/UI Assets/Icons/Unit Selector.png" id="2_r8g78"]
+[ext_resource type="SpriteFrames" uid="uid://cndodgl6shdhy" path="res://Assets/UI Assets/Icons/Turn Indicator Animation/turn_indicator_animation.tres" id="3_r1ycu"]
+[ext_resource type="PackedScene" uid="uid://cjs8o8c7tbhwv" path="res://Scenes/resource_bar_container.tscn" id="4_kmlhs"]
+[ext_resource type="SpriteFrames" uid="uid://x3o52ckwh2go" path="res://Content/Entities/Players/Sprite Frames/default_ally.tres" id="5_jam1u"]
+
+[node name="Player1" type="Control" unique_id=1184173642]
+physics_interpolation_mode = 0
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_gaqtw")
+is_player = true
+metadata/_custom_type_script = "uid://c4ao4qci8pupc"
+
+[node name="TargetingIcon" type="Sprite2D" parent="." unique_id=50014784]
+visible = false
+position = Vector2(20, -16)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_r8g78")
+
+[node name="TurnIndicator" type="AnimatedSprite2D" parent="." unique_id=1375177695]
+visible = false
+position = Vector2(0, 16)
+sprite_frames = ExtResource("3_r1ycu")
+animation = &"turn_indicator"
+
+[node name="ResourceBarContainer" parent="." unique_id=980624895 instance=ExtResource("4_kmlhs")]
+layout_mode = 0
+offset_left = -30.0
+offset_top = -48.0
+offset_right = 30.0
+offset_bottom = -16.0
+
+[node name="ActorSprite" type="AnimatedSprite2D" parent="." unique_id=650712905]
+sprite_frames = ExtResource("5_jam1u")

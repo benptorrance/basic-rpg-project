@@ -9,34 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://x4chq20csb3d" path="res://Scenes/turn_order_display.tscn" id="4_ys5i7"]
 [ext_resource type="Script" uid="uid://dcf6px7wkx6v3" path="res://Scripts/Battle Scripts/unit_zone.gd" id="5_f856b"]
 [ext_resource type="Script" uid="uid://m0lq617rl3di" path="res://Scripts/Battle Scripts/battle_text.gd" id="5_kre2b"]
-[ext_resource type="Script" uid="uid://c4ao4qci8pupc" path="res://Scripts/Battle Scripts/actor.gd" id="6_wb0gu"]
 [ext_resource type="Texture2D" uid="uid://b0he6spck1suk" path="res://Assets/UI Assets/Menu Backgrounds/ninepatch_default_pale_blue.png" id="7_w4764"]
-[ext_resource type="Texture2D" uid="uid://by7w0e2jtxgoo" path="res://Assets/UI Assets/Icons/Unit Selector.png" id="8_84vmf"]
-[ext_resource type="SpriteFrames" uid="uid://x3o52ckwh2go" path="res://Content/Entities/Players/Sprite Frames/default_ally.tres" id="8_vol83"]
-[ext_resource type="SpriteFrames" uid="uid://cndodgl6shdhy" path="res://Assets/UI Assets/Icons/Turn Indicator Animation/turn_indicator_animation.tres" id="9_5gdnp"]
+[ext_resource type="PackedScene" uid="uid://c0crc22gu6gmj" path="res://Scenes/battle_player_scene.tscn" id="8_vol83"]
 [ext_resource type="Script" uid="uid://cq1wp81doqbv" path="res://Scripts/Battle Scripts/action_menu.gd" id="9_f4ggb"]
-[ext_resource type="SpriteFrames" uid="uid://cvi4n7t6qn5lm" path="res://Assets/UI Assets/Icons/Thinking Animation/thinking_frames.tres" id="9_xdap8"]
-[ext_resource type="Script" uid="uid://5rpw4yw3gr37" path="res://Scripts/Battle Scripts/enemy_actor.gd" id="10_778cw"]
+[ext_resource type="PackedScene" uid="uid://4ik44npyp8es" path="res://Scenes/battle_enemy_scene.tscn" id="9_f856b"]
 [ext_resource type="Script" uid="uid://p4vq881wxxcq" path="res://Scripts/Battle Scripts/action_list.gd" id="10_f4ggb"]
-[ext_resource type="PackedScene" uid="uid://cjs8o8c7tbhwv" path="res://Scenes/resource_bar_container.tscn" id="12_5gdnp"]
-[ext_resource type="SpriteFrames" uid="uid://bnvr2svuhaanm" path="res://Content/Entities/Enemies/Sprite Frames/default_enemy.tres" id="12_kre2b"]
 [ext_resource type="Script" uid="uid://bpyq6va13nba1" path="res://Scripts/Battle Scripts/page.gd" id="21_5gdnp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ai3kb"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p1q0g"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gsspe"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qqci1"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rmgk1"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7snvq"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p6xy2"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g80sq"]
 
 [sub_resource type="Theme" id="Theme_fw8re"]
 
@@ -117,152 +97,93 @@ offset_right = 160.0
 offset_bottom = 130.0
 script = ExtResource("5_f856b")
 
-[node name="Player1" type="AnimatedSprite2D" parent="AllyZone" unique_id=936212381]
-position = Vector2(253, 175)
-sprite_frames = ExtResource("8_vol83")
-script = ExtResource("6_wb0gu")
-is_player = true
-metadata/_custom_type_script = "uid://c4ao4qci8pupc"
+[node name="Player1" parent="AllyZone" unique_id=1184173642 instance=ExtResource("8_vol83")]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 175.0
+offset_right = 253.0
+offset_bottom = 175.0
 
-[node name="TargetingIcon" type="Sprite2D" parent="AllyZone/Player1" unique_id=1277504580]
-visible = false
-position = Vector2(20, -16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_84vmf")
-
-[node name="UnitSelector" type="Button" parent="AllyZone/Player1" unique_id=2032112642]
-offset_left = -8.0
+[node name="UnitSelector" type="Button" parent="AllyZone/Player1" unique_id=164706383]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_neighbor_left = NodePath("../../Player4/UnitSelector")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../../Player2/UnitSelector")
+focus_neighbor_bottom = NodePath(".")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
+
+[node name="Player2" parent="AllyZone" unique_id=1790519416 instance=ExtResource("8_vol83")]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 205.0
+offset_right = 193.0
+offset_bottom = 205.0
+
+[node name="UnitSelector" type="Button" parent="AllyZone/Player2" unique_id=581249336]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_neighbor_left = NodePath("../../Player1/UnitSelector")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../../Player3/UnitSelector")
+focus_neighbor_bottom = NodePath(".")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
+
+[node name="Player3" parent="AllyZone" unique_id=1588240497 instance=ExtResource("8_vol83")]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 175.0
+offset_right = 133.0
+offset_bottom = 175.0
+
+[node name="UnitSelector" type="Button" parent="AllyZone/Player3" unique_id=1935973606]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+grow_horizontal = 2
+grow_vertical = 0
 focus_neighbor_left = NodePath("../../Player2/UnitSelector")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Player4/UnitSelector")
 focus_neighbor_bottom = NodePath(".")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
 
-[node name="TurnIndicator" type="AnimatedSprite2D" parent="AllyZone/Player1" unique_id=1859817866]
-visible = false
-position = Vector2(0, 16)
-sprite_frames = ExtResource("9_5gdnp")
-animation = &"turn_indicator"
+[node name="Player4" parent="AllyZone" unique_id=1622917099 instance=ExtResource("8_vol83")]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 205.0
+offset_right = 73.0
+offset_bottom = 205.0
 
-[node name="ResourceBarContainer" parent="AllyZone/Player1" unique_id=980624895 instance=ExtResource("12_5gdnp")]
-offset_left = -30.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -16.0
-
-[node name="Player2" type="AnimatedSprite2D" parent="AllyZone" unique_id=1105326035]
-position = Vector2(193, 205)
-sprite_frames = ExtResource("8_vol83")
-script = ExtResource("6_wb0gu")
-is_player = true
-metadata/_custom_type_script = "uid://c4ao4qci8pupc"
-
-[node name="TargetingIcon" type="Sprite2D" parent="AllyZone/Player2" unique_id=1655784923]
-visible = false
-position = Vector2(20, -16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_84vmf")
-
-[node name="UnitSelector" type="Button" parent="AllyZone/Player2" unique_id=2123439261]
-offset_left = -8.0
+[node name="UnitSelector" type="Button" parent="AllyZone/Player4" unique_id=832543199]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
 focus_neighbor_left = NodePath("../../Player3/UnitSelector")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Player1/UnitSelector")
 focus_neighbor_bottom = NodePath(".")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_p1q0g")
-
-[node name="TurnIndicator" type="AnimatedSprite2D" parent="AllyZone/Player2" unique_id=1363492707]
-visible = false
-position = Vector2(0, 16)
-sprite_frames = ExtResource("9_5gdnp")
-animation = &"turn_indicator"
-frame_progress = 0.23637234
-
-[node name="ResourceBarContainer" parent="AllyZone/Player2" unique_id=106614753 instance=ExtResource("12_5gdnp")]
-offset_left = -30.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -16.0
-
-[node name="Player3" type="AnimatedSprite2D" parent="AllyZone" unique_id=1424232985]
-position = Vector2(133, 175)
-sprite_frames = ExtResource("8_vol83")
-script = ExtResource("6_wb0gu")
-is_player = true
-metadata/_custom_type_script = "uid://c4ao4qci8pupc"
-
-[node name="TargetingIcon" type="Sprite2D" parent="AllyZone/Player3" unique_id=403691569]
-visible = false
-position = Vector2(20, -16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_84vmf")
-
-[node name="UnitSelector" type="Button" parent="AllyZone/Player3" unique_id=1182600860]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-focus_neighbor_left = NodePath("../../Player4/UnitSelector")
-focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../../Player2/UnitSelector")
-focus_neighbor_bottom = NodePath(".")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_gsspe")
-
-[node name="TurnIndicator" type="AnimatedSprite2D" parent="AllyZone/Player3" unique_id=88232079]
-visible = false
-position = Vector2(0, 16)
-sprite_frames = ExtResource("9_5gdnp")
-animation = &"turn_indicator"
-frame_progress = 0.23637234
-
-[node name="ResourceBarContainer" parent="AllyZone/Player3" unique_id=152517382 instance=ExtResource("12_5gdnp")]
-offset_left = -30.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -16.0
-
-[node name="Player4" type="AnimatedSprite2D" parent="AllyZone" unique_id=1321149546]
-position = Vector2(73, 205)
-sprite_frames = ExtResource("8_vol83")
-script = ExtResource("6_wb0gu")
-is_player = true
-metadata/_custom_type_script = "uid://c4ao4qci8pupc"
-
-[node name="TargetingIcon" type="Sprite2D" parent="AllyZone/Player4" unique_id=190986118]
-visible = false
-position = Vector2(20, -16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_84vmf")
-
-[node name="UnitSelector" type="Button" parent="AllyZone/Player4" unique_id=1707220896]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-focus_neighbor_left = NodePath("../../Player1/UnitSelector")
-focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../../Player3/UnitSelector")
-focus_neighbor_bottom = NodePath(".")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_qqci1")
-
-[node name="TurnIndicator" type="AnimatedSprite2D" parent="AllyZone/Player4" unique_id=2125004379]
-visible = false
-position = Vector2(0, 16)
-sprite_frames = ExtResource("9_5gdnp")
-animation = &"turn_indicator"
-frame_progress = 0.23637234
-
-[node name="ResourceBarContainer" parent="AllyZone/Player4" unique_id=1230229491 instance=ExtResource("12_5gdnp")]
-offset_left = -30.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -16.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
 
 [node name="EnemyZone" type="Control" parent="." unique_id=334906726]
 custom_minimum_size = Vector2(320, 260)
@@ -275,190 +196,93 @@ offset_bottom = 130.0
 grow_horizontal = 0
 script = ExtResource("5_f856b")
 
-[node name="Enemy1" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1571819980]
-texture_filter = 1
-position = Vector2(73, 175)
-sprite_frames = ExtResource("12_kre2b")
-script = ExtResource("10_778cw")
-metadata/_custom_type_script = "uid://5rpw4yw3gr37"
+[node name="Enemy1" parent="EnemyZone" unique_id=1800262492 instance=ExtResource("9_f856b")]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 175.0
+offset_right = 73.0
+offset_bottom = 175.0
 
-[node name="TargetingIcon" type="Sprite2D" parent="EnemyZone/Enemy1" unique_id=1345608857]
-visible = false
-position = Vector2(-20, -16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_84vmf")
-flip_h = true
-
-[node name="UnitSelector" type="Button" parent="EnemyZone/Enemy1" unique_id=562757875]
-offset_left = -8.0
+[node name="UnitSelector" type="Button" parent="EnemyZone/Enemy1" unique_id=1850141669]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
 focus_neighbor_left = NodePath("../../Enemy4/UnitSelector")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Enemy2/UnitSelector")
 focus_neighbor_bottom = NodePath(".")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_rmgk1")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
 
-[node name="ThinkAnimation" type="AnimatedSprite2D" parent="EnemyZone/Enemy1" unique_id=1083672651]
-visible = false
-position = Vector2(0, -10)
-sprite_frames = ExtResource("9_xdap8")
-animation = &"Thinking"
-frame = 7
-frame_progress = 1.0
-speed_scale = 2.0
+[node name="Enemy2" parent="EnemyZone" unique_id=2111560857 instance=ExtResource("9_f856b")]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 205.0
+offset_right = 133.0
+offset_bottom = 205.0
 
-[node name="TurnIndicator" type="AnimatedSprite2D" parent="EnemyZone/Enemy1" unique_id=1042524489]
-visible = false
-position = Vector2(0, 6)
-sprite_frames = ExtResource("9_5gdnp")
-animation = &"turn_indicator"
-frame_progress = 0.23637234
-
-[node name="ResourceBarContainer" parent="EnemyZone/Enemy1" unique_id=1017949568 instance=ExtResource("12_5gdnp")]
-offset_left = -30.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -16.0
-
-[node name="Enemy2" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1207398338]
-position = Vector2(133, 205)
-sprite_frames = ExtResource("12_kre2b")
-script = ExtResource("10_778cw")
-metadata/_custom_type_script = "uid://5rpw4yw3gr37"
-
-[node name="TargetingIcon" type="Sprite2D" parent="EnemyZone/Enemy2" unique_id=1292946215]
-visible = false
-position = Vector2(-20, -16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_84vmf")
-flip_h = true
-
-[node name="UnitSelector" type="Button" parent="EnemyZone/Enemy2" unique_id=2013754921]
-offset_left = -8.0
+[node name="UnitSelector" type="Button" parent="EnemyZone/Enemy2" unique_id=548361859]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
 focus_neighbor_left = NodePath("../../Enemy1/UnitSelector")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Enemy3/UnitSelector")
 focus_neighbor_bottom = NodePath(".")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_7snvq")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
 
-[node name="ThinkAnimation" type="AnimatedSprite2D" parent="EnemyZone/Enemy2" unique_id=1059610410]
-visible = false
-position = Vector2(0, -10)
-sprite_frames = ExtResource("9_xdap8")
-animation = &"Thinking"
-frame = 7
-frame_progress = 1.0
-speed_scale = 2.0
+[node name="Enemy3" parent="EnemyZone" unique_id=634189089 instance=ExtResource("9_f856b")]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 175.0
+offset_right = 193.0
+offset_bottom = 175.0
 
-[node name="TurnIndicator" type="AnimatedSprite2D" parent="EnemyZone/Enemy2" unique_id=1693033587]
-visible = false
-position = Vector2(0, 6)
-sprite_frames = ExtResource("9_5gdnp")
-animation = &"turn_indicator"
-frame_progress = 0.23637234
-
-[node name="ResourceBarContainer" parent="EnemyZone/Enemy2" unique_id=1832007209 instance=ExtResource("12_5gdnp")]
-offset_left = -30.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -16.0
-
-[node name="Enemy3" type="AnimatedSprite2D" parent="EnemyZone" unique_id=242379266]
-position = Vector2(193, 175)
-sprite_frames = ExtResource("12_kre2b")
-script = ExtResource("10_778cw")
-metadata/_custom_type_script = "uid://5rpw4yw3gr37"
-
-[node name="TargetingIcon" type="Sprite2D" parent="EnemyZone/Enemy3" unique_id=109167474]
-visible = false
-position = Vector2(-20, -16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_84vmf")
-flip_h = true
-
-[node name="UnitSelector" type="Button" parent="EnemyZone/Enemy3" unique_id=527412814]
-offset_left = -8.0
+[node name="UnitSelector" type="Button" parent="EnemyZone/Enemy3" unique_id=1239176695]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
 focus_neighbor_left = NodePath("../../Enemy2/UnitSelector")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Enemy4/UnitSelector")
 focus_neighbor_bottom = NodePath(".")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_p6xy2")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
 
-[node name="ThinkAnimation" type="AnimatedSprite2D" parent="EnemyZone/Enemy3" unique_id=1801408047]
-visible = false
-position = Vector2(0, -10)
-sprite_frames = ExtResource("9_xdap8")
-animation = &"Thinking"
-frame = 7
-frame_progress = 1.0
-speed_scale = 2.0
+[node name="Enemy4" parent="EnemyZone" unique_id=1909937286 instance=ExtResource("9_f856b")]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 205.0
+offset_right = 253.0
+offset_bottom = 205.0
 
-[node name="TurnIndicator" type="AnimatedSprite2D" parent="EnemyZone/Enemy3" unique_id=916282754]
-visible = false
-position = Vector2(0, 6)
-sprite_frames = ExtResource("9_5gdnp")
-animation = &"turn_indicator"
-frame_progress = 0.23637234
-
-[node name="ResourceBarContainer" parent="EnemyZone/Enemy3" unique_id=1171112300 instance=ExtResource("12_5gdnp")]
-offset_left = -30.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -16.0
-
-[node name="Enemy4" type="AnimatedSprite2D" parent="EnemyZone" unique_id=1458102920]
-position = Vector2(253, 205)
-sprite_frames = ExtResource("12_kre2b")
-script = ExtResource("10_778cw")
-metadata/_custom_type_script = "uid://5rpw4yw3gr37"
-
-[node name="TargetingIcon" type="Sprite2D" parent="EnemyZone/Enemy4" unique_id=196645134]
-visible = false
-position = Vector2(-20, -16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_84vmf")
-flip_h = true
-
-[node name="UnitSelector" type="Button" parent="EnemyZone/Enemy4" unique_id=1456786928]
-offset_left = -8.0
+[node name="UnitSelector" type="Button" parent="EnemyZone/Enemy4" unique_id=1372226383]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
 focus_neighbor_left = NodePath("../../Enemy3/UnitSelector")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../../Enemy1/UnitSelector")
 focus_neighbor_bottom = NodePath(".")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_g80sq")
-
-[node name="ThinkAnimation" type="AnimatedSprite2D" parent="EnemyZone/Enemy4" unique_id=658519771]
-visible = false
-position = Vector2(0, -10)
-sprite_frames = ExtResource("9_xdap8")
-animation = &"Thinking"
-frame = 7
-frame_progress = 1.0
-speed_scale = 2.0
-
-[node name="TurnIndicator" type="AnimatedSprite2D" parent="EnemyZone/Enemy4" unique_id=2018217759]
-visible = false
-position = Vector2(0, 6)
-sprite_frames = ExtResource("9_5gdnp")
-animation = &"turn_indicator"
-frame_progress = 0.23637234
-
-[node name="ResourceBarContainer" parent="EnemyZone/Enemy4" unique_id=137472238 instance=ExtResource("12_5gdnp")]
-offset_left = -30.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -16.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ai3kb")
 
 [node name="BattleMenus" type="HBoxContainer" parent="." unique_id=1160167607]
 custom_minimum_size = Vector2(519, 100)

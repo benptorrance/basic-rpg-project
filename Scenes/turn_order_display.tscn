@@ -79,6 +79,7 @@ custom_minimum_size = Vector2(26, 2)
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="MarginContainer/Border/IconOrder/Character3" unique_id=212153013]
+custom_maximum_size = Vector2(32, -1)
 layout_mode = 2
 stretch_mode = 5
 
