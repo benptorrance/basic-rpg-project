@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b2vg8gs13yqxd"]
+
+[ext_resource type="Texture2D" uid="uid://brt0ol58cjnav" path="res://Assets/Unit Sprites/Basic Enemies/Sprites/fire_sabretooth.png" id="1_7xb0d"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7xb0d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
