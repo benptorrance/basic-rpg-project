@@ -8,7 +8,8 @@ class_name BattleScene
 @onready var act_menu = $BattleMenus/ActionMenu
 @onready var turn_display = $TurnOrderDisplay
 @export var sel_actor: Actor = null
-@export var menu_layer: Array[ACTIVE_LAYERS]
+@export var state: = BATTLE_STATES.BASE
+@export var prev_state: = BATTLE_STATES.BASE
 
 var party: ActiveParty = load("res://Content/Entities/Players/Party Resources/active_party.tres")
 var party_images = load("res://Content/Entities/Players/Party Resources/party_images.tres")
@@ -20,9 +21,11 @@ var t_index = 0
 var flee = false
 
 ##Enums for each of the active menu layers over the base layer.
-enum ACTIVE_LAYERS {
+enum BATTLE_STATES {
+	BASE,
 	ACT_LIST,
 	TARGETING,
+	EXECUTE_ACT,
 }
 
 func _ready() -> void:
@@ -245,21 +248,35 @@ func fetch_targets(action: CombatAction):
 			targets.append(sel_actor)
 	#Hides the Other sub menus so that after the action and enemy are selected, the sub menu doesn't
 	#stay up.
-	if menu_layer.is_empty() != true:
-		menu_layer.clear()
-	for child in $BattleMenus/ActionMenu.get_children():
-		if child != $BattleMenus/ActionMenu/ActionList:
-			child.visible = false
-	_player_combat_action(action,targets)
+	
+	if state == BATTLE_STATES.TARGETING:
+		state = BATTLE_STATES.EXECUTE_ACT
+		for child in $BattleMenus/ActionMenu.get_children():
+			if child != $BattleMenus/ActionMenu/ActionList:
+				child.visible = false
+		_player_combat_action(action,targets)
+	else:
+		return
 
-func state_changer(add: bool, layer: int = 0):
-	if add:
+##This function handles the state change signals from other scripts. Having the function in the
+##Main script adheres to the call down, signal up architecture practice.
+func state_changer(next: bool, layer: int = 0):
+	if next:
 		match layer:
 			0: 
-				pass
+				prev_state = BATTLE_STATES.BASE
+				state = BATTLE_STATES.BASE
 			1:
-				menu_layer.push_back(ACTIVE_LAYERS.ACT_LIST)
+				prev_state = state
+				state = BATTLE_STATES.ACT_LIST
 			2:
-				menu_layer.push_back(ACTIVE_LAYERS.TARGETING)
+				prev_state = state
+				state = BATTLE_STATES.TARGETING
+			3:
+				prev_state = state
+				state = BATTLE_STATES.EXECUTE_ACT
 	else:
-		menu_layer.pop_back()
+		if state == BATTLE_STATES.BASE:
+			return
+		else:
+			state = prev_state

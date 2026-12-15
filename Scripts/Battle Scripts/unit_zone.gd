@@ -49,7 +49,7 @@ func _change_focus(btn_index: int) -> void:
 			units[3].get_child(0).visible = true
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.keycode == KEY_ESCAPE && b_scene.menu_layer.back() == BattleScene.ACTIVE_LAYERS.TARGETING && event.pressed:
+	if event.keycode == KEY_ESCAPE && b_scene.state == BattleScene.BATTLE_STATES.TARGETING && event.pressed:
 		for unit in units:
 			if unit.get_child(0).visible:
 				unit.get_child(0).visible = false

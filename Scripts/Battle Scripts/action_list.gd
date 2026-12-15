@@ -28,7 +28,7 @@ func _on_button_pressed(btn_name: String) -> void:
 			child.visible = false
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.keycode == KEY_ESCAPE && b_scene.menu_layer.back() == BattleScene.ACTIVE_LAYERS.ACT_LIST && event.pressed:
+	if event.keycode == KEY_ESCAPE && b_scene.state == BattleScene.BATTLE_STATES.ACT_LIST && event.pressed:
 		var children = get_parent().get_children()
 		for child in children:
 			if child.visible && child != self:
