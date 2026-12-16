@@ -6,10 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_fqjdj"]
 script = ExtResource("2_fqjdj")
-base_damage = 15
-atk_stat = "Str"
-def_stat = "Armor"
-dmg_type = "Skill"
+base_damage = 10
 metadata/_custom_type_script = "uid://c4awdylc41q0g"
 
 [resource]
@@ -17,6 +14,7 @@ script = ExtResource("2_1xoml")
 action_name = "Fling Gel"
 description = "A portion of gelatinous mass is flung at the target."
 action_type = "Skill"
+health_cost = 5
 tar_type = "Enemy"
 effects = Array[ExtResource("1_6kwev")]([SubResource("Resource_fqjdj")])
 metadata/_custom_type_script = "uid://4ypogf2aj28t"

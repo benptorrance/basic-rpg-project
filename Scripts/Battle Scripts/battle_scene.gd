@@ -249,7 +249,7 @@ func fetch_targets(action: CombatAction):
 	#Hides the Other sub menus so that after the action and enemy are selected, the sub menu doesn't
 	#stay up.
 	
-	if state == BATTLE_STATES.TARGETING:
+	if state == BATTLE_STATES.TARGETING || action == sel_actor.stats.guard:
 		state = BATTLE_STATES.EXECUTE_ACT
 		for child in $BattleMenus/ActionMenu.get_children():
 			if child != $BattleMenus/ActionMenu/ActionList:

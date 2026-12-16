@@ -8,7 +8,7 @@
 script = ExtResource("2_ux2j3")
 name = &"GuardArmor"
 duration = 1
-stat = 7
+stat = 8
 percent = 0.5
 metadata/_custom_type_script = "uid://d2up3lnj5ep5t"
 
@@ -16,7 +16,7 @@ metadata/_custom_type_script = "uid://d2up3lnj5ep5t"
 script = ExtResource("2_ux2j3")
 name = &"GuardWarding"
 duration = 1
-stat = 9
+stat = 8
 percent = 0.5
 metadata/_custom_type_script = "uid://d2up3lnj5ep5t"
 

@@ -1,21 +1,45 @@
 class_name DealDamage extends TargetedEffect
 
 @export var base_damage: int
-@export var atk_stat: String
-@export var def_stat: String
-@export var dmg_type: String
+@export var atk_stat: ATK_STAT
+@export var def_stat: DEF_STAT
+@export var act_type: ACT_TYPE
+@export var dmg_type: DMG_TYPE
 
-enum STAT {
+enum ATK_STAT {
 	STR,
 	VIT,
 	DEX,
+	INT,
 	WIS,
 	LUK,
-	MAX_HEALTH,
-	PHYS_ATTACK,
 	ARMOR,
-	MAGI_ATTACK,
 	WARDING
+}
+
+enum DEF_STAT{
+	ARMOR,
+	WARDING,
+	NONE,
+}
+
+enum ACT_TYPE{
+	SKILL,
+	ITEM,
+	POISONED,
+}
+
+enum DMG_TYPE {
+	PHYSICAL,
+	FIRE,
+	WATER,
+	WIND,
+	EARTH,
+	LIGHTNING,
+	NATURE,
+	ARCANE,
+	DARK,
+	HOLY,
 }
 
 func _do(agent: Actor, targets: Array[Actor]):
@@ -24,23 +48,23 @@ func _do(agent: Actor, targets: Array[Actor]):
 		return
 	for target in targets:
 		var total_damage: int
-		match dmg_type:
-			"Skill":
+		match act_type:
+			ACT_TYPE.SKILL:
 				match atk_stat:
-					"Str":
+					ATK_STAT.STR:
 						total_damage = (agent.stats.attributes["Phys Attack"] + base_damage)
-					"Int":
+					ATK_STAT.INT:
 						total_damage = (agent.stats.attributes["Magi Attack"] + base_damage)
-			"Item":
+			ACT_TYPE.ITEM:
 				total_damage = base_damage
-			"Poisoned":
+			ACT_TYPE.POISONED:
 				total_damage = target.stats.attributes["Max Health"] * 0.1
 				BattleLogManager.add_entry(target.stats.char_name + " is Poisoned!")
 		match def_stat:
 			"Armor":
 				defenses = float(target.stats.attributes["Armor"])
 				for mod in target.stat_modifiers:
-					if mod.stat == STAT.ARMOR:
+					if mod.stat == DEF_STAT.ARMOR:
 						if mod.is_flat == true:
 							defenses += mod.flat * mod.intensity
 						else:
@@ -53,7 +77,7 @@ func _do(agent: Actor, targets: Array[Actor]):
 			"Warding":
 				defenses = target.stats.attributes["Warding"]
 				for mod in target.stat_modifiers:
-					if mod.stat == STAT.WARDING:
+					if mod.stat == DEF_STAT.WARDING:
 						if mod.is_flat:
 							defenses += mod.flat * mod.intensity
 						else:

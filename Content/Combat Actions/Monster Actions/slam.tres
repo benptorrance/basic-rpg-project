@@ -6,10 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_f856b"]
 script = ExtResource("2_1nn3p")
-base_damage = 10
-atk_stat = "Str"
-def_stat = "Armor"
-dmg_type = "Skill"
+base_damage = 5
 metadata/_custom_type_script = "uid://c4awdylc41q0g"
 
 [resource]
